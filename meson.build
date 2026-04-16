@@ -6,24 +6,30 @@ project(
   default_options : ['warning_level=3', 'cpp_std=c++23'],
 )
 
-dependencies = [
-]
-
 inc = include_directories('inc')
 
-source_files = files('src/alpas.cpp')
-sources = [
-  'main.cpp',
-  source_files,
-]
+subdir('src')
 
+gtest = dependency('gtest', main : true, fallback : ['gtest', 'gtest_main_dep'])
 
 exe = executable(
   'alpas',
-  sources,
+  'main.cpp',
   install : true,
-  dependencies : dependencies,
-  include_directories: inc,
+  dependencies : [],
+  include_directories : inc,
+  link_with : [alpas_lib],
 )
 
-test('basic', exe)
+run_target('run', command : exe)
+
+integration_test_exe = executable(
+  'alpas_test',
+  'tests.cpp',
+  install : false,
+  dependencies : [gtest],
+  include_directories : inc,
+  link_with : [alpas_lib]
+)
+
+test('alpas_test', integration_test_exe)
