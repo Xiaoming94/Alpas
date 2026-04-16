@@ -1,11 +1,10 @@
 dependencies = [
 ]
 
-inc = include_directories('../inc')
-
 alpas_lib = static_library(
   'alpas_lib',
   'alpas.cpp',
+  'Sandwich.cpp',
   include_directories : inc,
 )
 
@@ -16,6 +15,7 @@ test_exe = executable(
   'tests.cpp',
   install : false,
   dependencies : [gtest],
+  include_directories : inc,
   link_with : [alpas_lib]
 )
 
