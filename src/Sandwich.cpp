@@ -11,7 +11,8 @@ namespace sandwichstall {
     return *this;
   }
 
-  SandwichBuilder& SandwichBuilder::addTopping(str_v) {
+  SandwichBuilder& SandwichBuilder::addTopping(str_v topping) {
+    m_sandwich->toppings.push_back(std::string(topping));
     return *this;
   }
 

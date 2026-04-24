@@ -19,4 +19,4 @@ test_exe = executable(
   link_with : [alpas_lib]
 )
 
-test('alpas_unittests', test_exe)
+test('alpas_unittests', test_exe, env : ['GTEST_COLOR=yes'])

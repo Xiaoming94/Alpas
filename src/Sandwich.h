@@ -2,6 +2,7 @@
 #include <memory>
 #include <span>
 #include <string_view>
+#include <vector>
 
 namespace sandwichstall {
   enum class BreadType {
@@ -15,7 +16,7 @@ namespace sandwichstall {
 
   struct Sandwich {
     BreadType breadType;
-
+    std::vector<std::string> toppings;
     Sandwich(BreadType breadType = BreadType::WHITE);
   };
 

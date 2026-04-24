@@ -32,4 +32,4 @@ integration_test_exe = executable(
   link_with : [alpas_lib]
 )
 
-test('alpas_test', integration_test_exe)
+test('alpas_test', integration_test_exe, env : ['GTEST_COLOR=yes'])

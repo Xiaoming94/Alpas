@@ -49,3 +49,12 @@ class SandwichBuilderTest : public Test {
 TEST_F(SandwichBuilderTest, canAddSingleToppingToSandwich) {
   ASSERT_THAT(m_sandwichBuilder.addTopping("").serve(), NotNull());
 }
+
+using testing::Contains;
+using testing::HasSubstr;
+
+TEST_F(SandwichBuilderTest, addedToppingCanBeAccessedFromTheSandwich) {
+  constexpr auto topping{"Ham"};
+  auto sandwich = m_sandwichBuilder.addTopping(topping).serve();
+  EXPECT_THAT(sandwich->toppings, Contains(HasSubstr(topping)));
+}
