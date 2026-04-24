@@ -13,7 +13,22 @@ namespace sandwichstall {
     BreadType m_breadType;
   };
 
-  Sandwich::Ptr_t createSandwich(BreadType breadType) {
-    return std::make_unique<BasicSandwich>(breadType);
+  SandwichBuilder& SandwichBuilder::newSandwich(BreadType breadType) {
+    m_sandwich = std::make_unique<BasicSandwich>(breadType);
+    return *this;
   }
+
+  SandwichBuilder& SandwichBuilder::addTopping(str_v) {
+    return *this;
+  }
+
+  sandwichPtr_t SandwichBuilder::serve() {
+    return std::move(m_sandwich);
+  }
+
+  SandwichBuilder createSandwich(BreadType breadType) {
+    SandwichBuilder stallClerk;
+    return std::move(stallClerk.newSandwich(breadType));
+  }
+
 }  // namespace sandwichstall
