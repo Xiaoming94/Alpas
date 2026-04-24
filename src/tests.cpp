@@ -16,7 +16,7 @@ TEST(SandwichMakerTest, verify_thatASandwichCanBeServed) {
 
 TEST(SandwichMakerTest, verify_defaultSandwichIsWhite) {
   auto sandwichBuilder = sandwichstall::createSandwich();
-  ASSERT_EQ(BreadType::WHITE, sandwichBuilder.serve()->getBreadType());
+  ASSERT_EQ(BreadType::WHITE, sandwichBuilder.serve()->breadType);
 }
 
 using testing::Test;
@@ -28,7 +28,7 @@ class CreateSandwichWithABreadType : public TestWithParam<BreadType> {};
 TEST_P(CreateSandwichWithABreadType, createSandwichWithDifferentBreadType) {
   auto breadType = GetParam();
   auto sandwich = sandwichstall::createSandwich(breadType);
-  ASSERT_EQ(breadType, sandwich.serve()->getBreadType());
+  ASSERT_EQ(breadType, sandwich.serve()->breadType);
 }
 
 INSTANTIATE_TEST_SUITE_P(

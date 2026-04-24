@@ -1,20 +1,13 @@
 #include "Sandwich.h"
 
 namespace sandwichstall {
-  class BasicSandwich : public Sandwich {
-   public:
-    BasicSandwich(BreadType breadType)
-      : m_breadType(breadType) {}
-    BreadType getBreadType() const override { return m_breadType; }
 
-    void addTopping(str_v) override {}
-
-   private:
-    BreadType m_breadType;
-  };
+  Sandwich::Sandwich(BreadType type)
+    : breadType(type) {
+  }
 
   SandwichBuilder& SandwichBuilder::newSandwich(BreadType breadType) {
-    m_sandwich = std::make_unique<BasicSandwich>(breadType);
+    m_sandwich = std::make_unique<Sandwich>(breadType);
     return *this;
   }
 

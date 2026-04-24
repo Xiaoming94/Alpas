@@ -13,11 +13,10 @@ namespace sandwichstall {
 
   using str_v = std::string_view;
 
-  class Sandwich {
-   public:
-    virtual ~Sandwich() = default;
-    virtual BreadType getBreadType() const = 0;
-    virtual void addTopping(str_v) = 0;
+  struct Sandwich {
+    BreadType breadType;
+
+    Sandwich(BreadType breadType = BreadType::WHITE);
   };
 
   using sandwichPtr_t = std::unique_ptr<Sandwich>;
