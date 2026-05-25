@@ -1,6 +1,7 @@
-#include <print>
+#include <iostream>
 
 #include "alpas.h"
+
 int main() {
-  std::println("Hello World");
+  return alpas::store(std::cin, std::cout);
 }
